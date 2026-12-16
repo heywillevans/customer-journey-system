@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "single-hero-dtc",
+  "name": "Single-Hero DTC Funnel",
+  "tagline": "Focused 1-5 SKU brand converting paid-social traffic via advertorial exit-intent, hero-product persuasion, and bundle/subscription upgrades.",
+  "default_economics": {
+    "aov": 64,
+    "reorder_interval_days": 45,
+    "days_to_first_purchase": 5,
+    "discount_posture": "promotional",
+    "vip_threshold": { "min_orders": 3, "min_ltv": 200 }
+  },
+  "stage_overrides": {},
+  "flows": [
+    { "blueprint_id": "OPT-01", "status": "live" },
+    { "blueprint_id": "OPT-03", "status": "live" },
+    { "blueprint_id": "OPT-04", "status": "live" },
+    { "blueprint_id": "OPT-05", "status": "live" },
+    { "blueprint_id": "NB-01", "status": "live" },
+    { "blueprint_id": "NB-05", "status": "live" },
+    { "blueprint_id": "NB-07", "status": "live" },
+    { "blueprint_id": "NB-08", "status": "live" },
+    { "blueprint_id": "NB-11", "status": "live" },
+    { "blueprint_id": "NB-12", "status": "in_progress" },
+    { "blueprint_id": "PROD-01", "status": "live" },
+    { "blueprint_id": "OPS-01", "status": "live" },
+    { "blueprint_id": "FTB-01", "status": "live" },
+    { "blueprint_id": "FTB-02", "status": "live" },
+    { "blueprint_id": "FTB-03", "status": "live" },
+    { "blueprint_id": "FTB-04", "status": "live" },
+    { "blueprint_id": "FTB-06", "status": "gap" },
+    { "blueprint_id": "REP-01", "status": "live" },
+    { "blueprint_id": "REP-02", "status": "live" },
+    { "blueprint_id": "REP-05", "status": "gap" },
+    { "blueprint_id": "HYG-02", "status": "live" },
+    { "blueprint_id": "HYG-03", "status": "live" },
+    { "blueprint_id": "VIP-01", "status": "pending" },
+    { "blueprint_id": "VIP-03", "status": "gap" }
+  ],
+  "modules": [
+    { "id": "MOD-01", "status": "live" },
+    { "id": "MOD-02", "status": "live" },
+    { "id": "MOD-04", "status": "live" },
+    { "id": "MOD-06", "status": "gap" },
+    { "id": "MOD-09", "status": "gap" },
+    { "id": "MOD-10", "status": "live" }
+  ],
+  "recommended_segments": ["SEG-01", "SEG-06", "SEG-15", "SEG-19", "SEG-21", "SEG-33", "SEG-51", "SEG-60", "SEG-67"],
+  "edges": [
+    { "from": "OPT-01", "to": "NB-01", "kind": "primary", "label": "Opt-in" },
+    { "from": "NB-12", "to": "NB-08", "kind": "recovery", "label": "Cold bounce save" },
+    { "from": "NB-08", "to": "FTB-01", "kind": "primary", "label": "Hero order" },
+    { "from": "FTB-01", "to": "FTB-02", "kind": "handoff", "label": "Delivered" },
+    { "from": "FTB-01", "to": "FTB-03", "kind": "primary", "label": "Bounce-back" },
+    { "from": "FTB-04", "to": "REP-02", "kind": "primary", "label": "Restock / sub" },
+    { "from": "REP-02", "to": "VIP-01", "kind": "primary", "label": "3x buyer" },
+    { "from": "VIP-01", "to": "VIP-03", "kind": "primary", "label": "Refer friends" }
+  ]
+}

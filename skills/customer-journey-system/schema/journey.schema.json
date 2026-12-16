@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heywillevans.github.io/customer-journey-system/schema/journey.schema.json",
+  "title": "Customer Journey Map",
+  "description": "Resolved five-stage customer journey map plus off-map modules, live audit telemetry, and typed handoff/exclusion edges.",
+  "type": "object",
+  "required": ["schema_version", "meta", "stages", "flows", "edges"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "meta": {
+      "type": "object",
+      "required": ["store_name", "store_slug", "vertical", "generated_at"],
+      "properties": {
+        "store_name": { "type": "string" },
+        "store_slug": { "type": "string" },
+        "vertical": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "preset": { "type": "string" },
+        "audit_mode": { "type": "string", "enum": ["blueprint", "live_audit"], "default": "blueprint" },
+        "executive_summary": {
+          "type": "object",
+          "properties": {
+            "annual_flow_revenue": { "type": "number" },
+            "flow_share_of_crm_pct": { "type": "number" },
+            "flow_share_of_store_pct": { "type": "number" },
+            "total_live_flows": { "type": "number" },
+            "collapsed_ops_count": { "type": "number" }
+          }
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "number", "label", "goal"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "01_prospect",
+              "02_non_buyer",
+              "03_first_time_buyer",
+              "04_repeat_buyer",
+              "05_vip"
+            ]
+          },
+          "number": { "type": "string" },
+          "label": { "type": "string" },
+          "goal": { "type": "string" }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "stage", "category", "status", "platform", "channels", "trigger"],
+        "properties": {
+          "id": { "type": "string" },
+          "blueprint_id": { "type": "string" },
+          "name": { "type": "string" },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "01_prospect",
+              "02_non_buyer",
+              "03_first_time_buyer",
+              "04_repeat_buyer",
+              "05_vip",
+              "modules"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": ["OPT", "NB", "FTB", "REP", "VIP", "SUB", "PROD", "HYG", "OPS", "MOD"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["live", "needs_fix", "in_progress", "pending", "gap"]
+          },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3"] },
+          "scale_level": { "type": "string", "enum": ["L1", "L2", "L3", "L4"] },
+          "platform": { "type": "string" },
+          "stack_channel": { "type": "string" },
+          "channels": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "transactional": { "type": "boolean", "default": false },
+          "verify_owner": { "type": "boolean", "default": false },
+          "trigger": {
+            "type": "object",
+            "required": ["type", "event"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["metric", "list", "segment", "date_property", "price_drop", "low_inventory", "form", "external"]
+              },
+              "event": { "type": "string" },
+              "pixel_source": { "type": "string" }
+            }
+          },
+          "trigger_filters": { "type": "array", "items": { "type": "string" } },
+          "flow_filters": { "type": "array", "items": { "type": "string" } },
+          "smart_sending": { "type": "boolean" },
+          "cooldown_days": { "type": "number", "minimum": 0 },
+          "total_duration_days": { "type": "number", "minimum": 0 },
+          "timing_formula": { "type": "string" },
+          "resolved_delay_days": { "type": "number" },
+          "coupon": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "type": { "type": "string", "enum": ["dynamic", "static", "none"] },
+              "expiry_days": { "type": "number", "minimum": 0 },
+              "discount_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          },
+          "splits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": { "type": "string" },
+                "branches": { "type": "array", "items": { "type": "string" } },
+                "has_catch_all": { "type": "boolean" },
+                "email_fallback": { "type": "boolean" }
+              }
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["channel", "delay_hours", "angle"],
+              "properties": {
+                "channel": { "type": "string" },
+                "delay_hours": { "type": "number", "minimum": 0 },
+                "angle": { "type": "string" },
+                "consent_gated": { "type": "boolean" },
+                "quiet_hours": { "type": "boolean" },
+                "smart_sending": { "type": "boolean" },
+                "dynamic_vars": { "type": "array", "items": { "type": "string" } },
+                "auto_suppress": { "type": "boolean" }
+              }
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "revenue_12m": { "type": "number" },
+              "revenue_30d": { "type": "number" },
+              "recipients_12m": { "type": "number" },
+              "recipients_30d": { "type": "number" },
+              "prev_3m_avg_recipients": { "type": "number" },
+              "raw_metric_events_30d": { "type": "number" },
+              "rpr": { "type": "number" },
+              "open_rate_pct": { "type": "number" },
+              "click_rate_pct": { "type": "number" },
+              "bounce_rate_pct": { "type": "number" },
+              "unsub_rate_pct": { "type": "number" }
+            }
+          },
+          "audit_meta": {
+            "type": "object",
+            "properties": {
+              "klaviyo_id": { "type": "string" },
+              "klaviyo_status": { "type": "string" },
+              "draft_age_days": { "type": "number" },
+              "recently_disabled_days": { "type": "number" },
+              "replaces_flow_id": { "type": "string" },
+              "has_mpp_safe_sunset": { "type": "boolean" },
+              "has_auto_suppression": { "type": "boolean" },
+              "has_ticket_suppression": { "type": "boolean" },
+              "uses_dynamic_feed": { "type": "boolean" },
+              "excludes_non_merch_skus": { "type": "boolean" },
+              "retired_legacy_tool": { "type": "string" },
+              "vip_min_orders": { "type": "number" },
+              "collapsed_flow_names": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status", "platform"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["live", "needs_fix", "in_progress", "pending", "gap"] },
+          "platform": { "type": "string" },
+          "stack_channel": { "type": "string" },
+          "transactional": { "type": "boolean" },
+          "smart_sending": { "type": "boolean" },
+          "verify_owner": { "type": "boolean" },
+          "touchpoints": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "kind"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "kind": { "type": "string", "enum": ["primary", "handoff", "recovery", "exclusion", "escalation"] },
+          "label": { "type": "string" }
+        }
+      }
+    }
+  }
+}

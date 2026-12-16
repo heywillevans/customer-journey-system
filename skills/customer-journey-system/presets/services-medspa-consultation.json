@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "services-medspa-consultation",
+  "name": "Services, MedSpa & Consultation",
+  "tagline": "Appointment and treatment-led businesses mapping Non-Patient -> First-Time Patient -> Repeat Patient -> VIP Advocate.",
+  "default_economics": {
+    "aov": 240,
+    "reorder_interval_days": 60,
+    "days_to_first_purchase": 14,
+    "discount_posture": "none",
+    "vip_threshold": { "min_orders": 3, "min_ltv": 750 }
+  },
+  "stage_overrides": {
+    "01_prospect": { "label": "Prospect", "goal": "Convert local & digital traffic into consultation leads" },
+    "02_non_buyer": { "label": "Non-Patient", "goal": "Book the first consultation or treatment visit" },
+    "03_first_time_buyer": { "label": "First-Time Patient", "goal": "Deliver pre/post care and book follow-up visit #2" },
+    "04_repeat_buyer": { "label": "Repeat Patient", "goal": "Build recurring treatment cadence and memberships" },
+    "05_vip": { "label": "VIP Member", "goal": "Drive referrals, membership perks, and concierge loyalty" }
+  },
+  "flows": [
+    { "blueprint_id": "OPT-01", "status": "live" },
+    { "blueprint_id": "OPT-02", "status": "in_progress" },
+    { "blueprint_id": "OPT-07", "status": "live" },
+    { "blueprint_id": "OPT-08", "status": "live" },
+    { "blueprint_id": "NB-01", "status": "live" },
+    { "blueprint_id": "NB-03", "status": "pending" },
+    { "blueprint_id": "NB-09", "status": "live" },
+    { "blueprint_id": "NB-11", "status": "gap" },
+    { "blueprint_id": "OPS-07", "status": "live" },
+    { "blueprint_id": "FTB-01", "status": "live" },
+    { "blueprint_id": "FTB-04", "status": "live" },
+    { "blueprint_id": "FTB-08", "status": "live" },
+    { "blueprint_id": "REP-01", "status": "live" },
+    { "blueprint_id": "REP-05", "status": "gap" },
+    { "blueprint_id": "REP-07", "status": "pending" },
+    { "blueprint_id": "HYG-02", "status": "live" },
+    { "blueprint_id": "HYG-03", "status": "live" },
+    { "blueprint_id": "VIP-01", "status": "live" },
+    { "blueprint_id": "VIP-02", "status": "gap" },
+    { "blueprint_id": "VIP-03", "status": "live" },
+    { "blueprint_id": "VIP-04", "status": "gap" }
+  ],
+  "modules": [
+    { "id": "MOD-01", "status": "live" },
+    { "id": "MOD-05", "status": "live" },
+    { "id": "MOD-07", "status": "pending" },
+    { "id": "MOD-08", "status": "gap" },
+    { "id": "MOD-10", "status": "live" }
+  ],
+  "recommended_segments": ["SEG-01", "SEG-06", "SEG-13", "SEG-19", "SEG-21", "SEG-27", "SEG-65", "SEG-67", "SEG-70"],
+  "edges": [
+    { "from": "OPT-07", "to": "NB-09", "kind": "primary", "label": "Consult lead" },
+    { "from": "OPT-08", "to": "NB-09", "kind": "primary", "label": "Chat booking" },
+    { "from": "NB-09", "to": "OPS-07", "kind": "primary", "label": "Visit booked" },
+    { "from": "OPS-07", "to": "FTB-01", "kind": "handoff", "label": "Visit #1 done" },
+    { "from": "FTB-01", "to": "FTB-04", "kind": "handoff", "label": "Review ask" },
+    { "from": "FTB-08", "to": "REP-01", "kind": "primary", "label": "Follow-up visit" },
+    { "from": "REP-01", "to": "VIP-01", "kind": "primary", "label": "Membership / VIP" },
+    { "from": "VIP-01", "to": "VIP-03", "kind": "primary", "label": "Patient referral" }
+  ]
+}

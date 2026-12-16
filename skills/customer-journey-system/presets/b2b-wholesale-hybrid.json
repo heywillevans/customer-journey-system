@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "id": "b2b-wholesale-hybrid",
+  "name": "B2B & Wholesale Hybrid",
+  "tagline": "Dual-track retail DTC plus wholesale/trade accounts keeping bulk restock cadences cleanly isolated from retail discount codes.",
+  "default_economics": {
+    "aov": 310,
+    "reorder_interval_days": 60,
+    "days_to_first_purchase": 21,
+    "discount_posture": "none",
+    "vip_threshold": { "min_orders": 3, "min_ltv": 1500 }
+  },
+  "stage_overrides": {},
+  "flows": [
+    { "blueprint_id": "OPT-01", "status": "live" },
+    { "blueprint_id": "OPT-03", "status": "live" },
+    { "blueprint_id": "OPT-05", "status": "live" },
+    { "blueprint_id": "OPT-07", "status": "live" },
+    { "blueprint_id": "OPS-02", "status": "live" },
+    { "blueprint_id": "NB-01", "status": "live" },
+    { "blueprint_id": "NB-05", "status": "live" },
+    { "blueprint_id": "NB-07", "status": "live" },
+    { "blueprint_id": "NB-08", "status": "live" },
+    { "blueprint_id": "NB-09", "status": "live" },
+    { "blueprint_id": "OPS-01", "status": "live" },
+    { "blueprint_id": "FTB-01", "status": "live" },
+    { "blueprint_id": "FTB-02", "status": "live" },
+    { "blueprint_id": "FTB-04", "status": "live" },
+    { "blueprint_id": "FTB-05", "status": "live" },
+    { "blueprint_id": "REP-01", "status": "live" },
+    { "blueprint_id": "REP-02", "status": "live" },
+    { "blueprint_id": "REP-06", "status": "pending" },
+    { "blueprint_id": "HYG-02", "status": "live" },
+    { "blueprint_id": "HYG-03", "status": "live" },
+    { "blueprint_id": "VIP-01", "status": "live" },
+    { "blueprint_id": "VIP-04", "status": "gap" },
+    { "blueprint_id": "VIP-06", "status": "live" }
+  ],
+  "modules": [
+    { "id": "MOD-01", "status": "live" },
+    { "id": "MOD-02", "status": "live" },
+    { "id": "MOD-03", "status": "live" },
+    { "id": "MOD-07", "status": "gap" },
+    { "id": "MOD-10", "status": "live" }
+  ],
+  "recommended_segments": ["SEG-01", "SEG-06", "SEG-18", "SEG-21", "SEG-55", "SEG-57", "SEG-58", "SEG-59", "SEG-69"],
+  "edges": [
+    { "from": "OPT-07", "to": "NB-09", "kind": "primary", "label": "Trade inquiry" },
+    { "from": "OPT-01", "to": "NB-01", "kind": "primary", "label": "DTC opt-in" },
+    { "from": "NB-08", "to": "FTB-01", "kind": "primary", "label": "First order" },
+    { "from": "NB-09", "to": "VIP-06", "kind": "primary", "label": "Approved trade" },
+    { "from": "FTB-01", "to": "REP-02", "kind": "primary", "label": "Restock cycle" },
+    { "from": "REP-02", "to": "VIP-01", "kind": "primary", "label": "Key account" },
+    { "from": "VIP-06", "to": "VIP-04", "kind": "recovery", "label": "Account at risk" }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "high-aov-considered",
+  "name": "High-AOV Considered Purchase",
+  "tagline": "Furniture, appliances, fitness gear, and specialty equipment with long consideration cycles, concierge chat, financing, and accessories.",
+  "default_economics": {
+    "aov": 650,
+    "reorder_interval_days": 180,
+    "days_to_first_purchase": 28,
+    "discount_posture": "none",
+    "vip_threshold": { "min_orders": 2, "min_ltv": 1200 }
+  },
+  "stage_overrides": {},
+  "flows": [
+    { "blueprint_id": "OPT-01", "status": "live" },
+    { "blueprint_id": "OPT-03", "status": "live" },
+    { "blueprint_id": "OPT-05", "status": "live" },
+    { "blueprint_id": "OPT-07", "status": "in_progress" },
+    { "blueprint_id": "OPT-08", "status": "live" },
+    { "blueprint_id": "OPS-02", "status": "live" },
+    { "blueprint_id": "NB-01", "status": "live" },
+    { "blueprint_id": "NB-05", "status": "live" },
+    { "blueprint_id": "NB-07", "status": "live" },
+    { "blueprint_id": "NB-08", "status": "live" },
+    { "blueprint_id": "NB-09", "status": "live" },
+    { "blueprint_id": "PROD-01", "status": "live" },
+    { "blueprint_id": "OPS-01", "status": "live" },
+    { "blueprint_id": "FTB-01", "status": "live" },
+    { "blueprint_id": "FTB-02", "status": "live" },
+    { "blueprint_id": "PROD-04", "status": "live" },
+    { "blueprint_id": "FTB-04", "status": "live" },
+    { "blueprint_id": "FTB-05", "status": "pending" },
+    { "blueprint_id": "FTB-08", "status": "live" },
+    { "blueprint_id": "REP-01", "status": "live" },
+    { "blueprint_id": "REP-06", "status": "gap" },
+    { "blueprint_id": "HYG-02", "status": "pending" },
+    { "blueprint_id": "HYG-03", "status": "live" },
+    { "blueprint_id": "VIP-01", "status": "live" },
+    { "blueprint_id": "VIP-03", "status": "live" },
+    { "blueprint_id": "VIP-04", "status": "gap" },
+    { "blueprint_id": "VIP-06", "status": "gap" }
+  ],
+  "modules": [
+    { "id": "MOD-01", "status": "live" },
+    { "id": "MOD-02", "status": "live" },
+    { "id": "MOD-03", "status": "live" },
+    { "id": "MOD-04", "status": "live" },
+    { "id": "MOD-08", "status": "pending" },
+    { "id": "MOD-10", "status": "live" }
+  ],
+  "recommended_segments": ["SEG-01", "SEG-06", "SEG-13", "SEG-21", "SEG-33", "SEG-38", "SEG-55", "SEG-57", "SEG-67", "SEG-69"],
+  "edges": [
+    { "from": "OPT-01", "to": "NB-01", "kind": "primary", "label": "Buying guide" },
+    { "from": "OPT-08", "to": "NB-09", "kind": "primary", "label": "Specialist consult" },
+    { "from": "NB-09", "to": "NB-08", "kind": "handoff", "label": "Ready to buy" },
+    { "from": "NB-08", "to": "FTB-01", "kind": "primary", "label": "Order placed" },
+    { "from": "FTB-01", "to": "PROD-04", "kind": "primary", "label": "Delivery & setup" },
+    { "from": "PROD-04", "to": "FTB-08", "kind": "handoff", "label": "30d concierge" },
+    { "from": "FTB-08", "to": "FTB-05", "kind": "primary", "label": "Accessories" },
+    { "from": "FTB-05", "to": "VIP-01", "kind": "primary", "label": "High-LTV VIP" },
+    { "from": "VIP-01", "to": "VIP-03", "kind": "primary", "label": "High-value referrals" }
+  ]
+}

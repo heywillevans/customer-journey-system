@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Journey System — Interactive Retention Map Explorer</title>
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #0F172A;
+      --accent-soft: #E2E8F0;
+    }
+    [data-theme="dark"] {
+      --bg: #090D16;
+      --surface: #111827;
+      --surface-alt: #1E293B;
+      --border: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-soft: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: inherit; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .topbar-left h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .topbar-left p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, select, input[type="search"] { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; }
+    button { cursor: pointer; }
+    button.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+    .subbar { background: var(--surface-alt); border-bottom: 1px solid var(--border); padding: 10px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .subbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .subbar label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; padding: 16px 24px 0; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .workspace { display: grid; grid-template-columns: 1fr 350px; min-height: calc(100vh - 210px); }
+    @media (max-width: 1100px) { .workspace { grid-template-columns: 1fr; } }
+    .board-pane { padding: 18px 24px 36px; overflow-x: auto; }
+    .columns { display: grid; grid-template-columns: repeat(5, minmax(235px, 1fr)); gap: 14px; min-width: 1230px; }
+    .col { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .col-head { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .col-num { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0.07em; }
+    .col-title { font-size: 15px; font-weight: 800; margin: 2px 0; }
+    .col-goal { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .card { border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 11px; text-align: left; cursor: pointer; transition: transform 110ms ease, box-shadow 110ms ease; width: 100%; }
+    .card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .card.selected { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .card.status-live { background: #ECFDF3; border-color: #15803D; color: #14532D; }
+    .card.status-needs_fix { background: #FEF2F2; border-color: #DC2626; color: #7F1D1D; }
+    .card.status-in_progress { background: #EFF6FF; border-color: #2563EB; color: #1E3A8A; }
+    .card.status-pending { background: #FFFBEB; border-color: #D97706; color: #78350F; }
+    .card.status-gap { background: #F8FAFC; border-color: #64748B; border-style: dashed; color: #334155; }
+    .card-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+    .card-name { font-size: 13px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+    .card-meta { font-size: 11px; opacity: 0.85; }
+    .modules-box { margin-top: 18px; min-width: 1230px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    aside { background: var(--surface); border-left: 1px solid var(--border); padding: 18px; overflow-y: auto; }
+    .sec { margin-bottom: 16px; }
+    .sec h3 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--surface-alt); margin: 2px 4px 2px 0; }
+    ul.list { margin: 4px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.5; }
+    .finding { border-left: 3px solid #DC2626; background: var(--surface-alt); padding: 8px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 12px; }
+    .finding.WARN { border-left-color: #D97706; }
+    .finding.OPPORTUNITY { border-left-color: #2563EB; }
+    .catalog-pane { padding: 20px 24px 48px; max-width: 1320px; margin: 0 auto; }
+    .catalog-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .catalog-controls input { min-width: 280px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .cat-card h4 { margin: 4px 0 6px; font-size: 14px; }
+    .cat-card p { margin: 0 0 8px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Customer Journey System</h1>
+      <p>Map your entire retention stack on one board · 65 Flows · 10 Modules · 72 MPP-Safe Segments · 8 Vertical Presets</p>
+    </div>
+    <div class="nav-tabs">
+      <button id="tabBoard" class="active">Interactive Board</button>
+      <button id="tabFlows">65 Flows</button>
+      <button id="tabModules">10 Modules</button>
+      <button id="tabSegments">72 Segments</button>
+      <button id="themeBtn">Dark Mode</button>
+      <a href="https://github.com/heywillevans/customer-journey-system" target="_blank" rel="noopener"><button type="button">GitHub Repo</button></a>
+    </div>
+  </header>
+
+  <section id="viewBoard">
+    <div class="subbar">
+      <div class="subbar-group">
+        <label for="presetSelect">Vertical Preset:</label>
+        <select id="presetSelect"></select>
+        <button id="lensFull" class="active">Full Opportunity Map</button>
+        <button id="lensExec">Executive Audit View</button>
+      </div>
+      <div class="subbar-group">
+        <label>1-Click Export:</label>
+        <button id="expWhim">Copy Whimsical Mermaid</button>
+        <button id="expMmd">Copy FigJam / Miro</button>
+        <button id="expExcal">Download .excalidraw</button>
+        <button id="expDrawio">Open in draw.io</button>
+        <button id="expPlaybook">Playbook (.md)</button>
+      </div>
+    </div>
+    <div class="kpi-strip" id="kpiStrip"></div>
+    <div class="workspace">
+      <main class="board-pane">
+        <div class="columns" id="columns"></div>
+        <div class="modules-box" id="modulesBox"></div>
+      </main>
+      <aside id="inspector"></aside>
+    </div>
+  </section>
+
+  <section id="viewCatalog" class="catalog-pane hidden">
+    <div class="catalog-controls">
+      <input type="search" id="catalogSearch" placeholder="Search by ID, name, trigger, channel, or definition..." />
+      <select id="catalogFilter"></select>
+      <span id="catalogCount" style="font-size:12px;color:var(--muted);align-self:center;font-weight:700;"></span>
+    </div>
+    <div class="grid-cards" id="catalogGrid"></div>
+  </section>
+
+  <script src="gallery-data.js"></script>
+  <script>
+    const G = window.CJS_GALLERY;
+    let activeTab = 'board';
+    let currentPresetId = G.presets[0].id;
+    let lens = 'full';
+    let selectedFlowId = null;
+
+    function getPreset() {
+      return G.presets.find((p) => p.id === currentPresetId) || G.presets[0];
+    }
+
+    function downloadText(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyText(content, msg) {
+      navigator.clipboard?.writeText(content).then(() => alert(msg)).catch(() => prompt('Copy below:', content));
+    }
+
+    function populatePresetDropdown() {
+      const sel = document.getElementById('presetSelect');
+      sel.innerHTML = G.presets.map((p) => '<option value="' + p.id + '">' + p.name + '</option>').join('');
+      sel.value = currentPresetId;
+      sel.onchange = () => {
+        currentPresetId = sel.value;
+        selectedFlowId = getPreset().journey.flows[0]?.id || null;
+        renderBoard();
+      };
+    }
+
+    function renderBoard() {
+      const preset = getPreset();
+      const j = preset.journey;
+      const lr = preset.lintReport;
+      if (!selectedFlowId || !j.flows.some((f) => f.id === selectedFlowId)) {
+        selectedFlowId = j.flows[0]?.id || null;
+      }
+
+      const liveCount = j.flows.filter((f) => f.status === 'live').length;
+      const gapCount = j.flows.filter((f) => f.status === 'gap').length;
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Preset Health Score', lr.health_score + '/100'],
+        ['Mapped Flows', j.flows.length + ' (' + liveCount + ' live · ' + gapCount + ' gaps)'],
+        ['Plug-In Modules', (j.modules || []).length + ' modules'],
+        ['Reorder Cadence', preset.economics.reorder_interval_days + ' days · $' + preset.economics.aov + ' AOV'],
+        ['VIP Threshold', preset.economics.vip_threshold.min_orders + '+ orders / $' + preset.economics.vip_threshold.min_ltv + '+'],
+      ].map(([l, v]) => '<div class="kpi"><div class="kpi-label">' + l + '</div><div class="kpi-val">' + v + '</div></div>').join('');
+
+      const colsEl = document.getElementById('columns');
+      colsEl.innerHTML = '';
+      for (const stage of j.stages) {
+        const col = document.createElement('section');
+        col.className = 'col';
+        col.innerHTML = '<div class="col-head"><div class="col-num">STAGE ' + stage.number + '</div><div class="col-title">' + stage.label + '</div><div class="col-goal">' + stage.goal + '</div></div>';
+        let items = j.flows.filter((f) => f.stage === stage.id);
+        if (lens === 'exec') {
+          items = items.filter((f) => f.status === 'live' || f.status === 'needs_fix' || f.priority === 'P0');
+        }
+        for (const f of items) {
+          const btn = document.createElement('button');
+          btn.className = 'card status-' + f.status + (selectedFlowId === f.id ? ' selected' : '');
+          btn.innerHTML =
+            '<div class="card-top"><span>' + f.id + '</span><span>' + f.status.replace('_', ' ') + '</span></div>' +
+            '<div class="card-name">' + f.name + '</div>' +
+            '<div class="card-meta">' + f.platform + ' · ' + f.channels.join(' + ') + '</div>';
+          btn.onclick = () => { selectedFlowId = f.id; renderBoard(); };
+          col.appendChild(btn);
+        }
+        colsEl.appendChild(col);
+      }
+
+      const modBox = document.getElementById('modulesBox');
+      if (lens === 'full' && (j.modules || []).length) {
+        modBox.style.display = 'block';
+        modBox.innerHTML = '<strong>Plug-In Retention & Transactional Modules</strong><div class="modules-grid">' +
+          j.modules.map((m) =>
+            '<div class="card status-' + m.status + '"><div class="card-top"><span>' + m.id + '</span><span>' + m.status.replace('_', ' ') + '</span></div><div class="card-name">' + m.name + '</div><div class="card-meta">' + m.platform + '</div></div>'
+          ).join('') + '</div>';
+      } else {
+        modBox.style.display = 'none';
+      }
+
+      renderInspector(preset);
+    }
+
+    function renderInspector(preset) {
+      const flow = preset.journey.flows.find((f) => f.id === selectedFlowId);
+      const el = document.getElementById('inspector');
+      if (!flow) { el.innerHTML = '<p>Select a flow to inspect details.</p>'; return; }
+      const flowFixes = (preset.lintReport.ranked_fixes || []).filter((x) => x.flow_id === flow.id);
+      el.innerHTML =
+        '<div class="sec"><h3>Flow Inspector</h3><h2 style="margin:0 0 6px;font-size:17px;">' + flow.name + '</h2>' +
+        '<span class="tag">' + flow.id + '</span><span class="tag">' + flow.status.replace('_', ' ') + '</span><span class="tag">' + flow.platform + '</span>' +
+        (flow.channels || []).map((c) => '<span class="tag">' + c + '</span>').join('') +
+        '<p style="font-size:12px;color:var(--muted);margin:8px 0 0;">' + (flow.notes || '') + '</p></div>' +
+        '<div class="sec"><h3>Trigger & Flow Filters</h3><p style="margin:0;font-size:12px;"><strong>Trigger:</strong> ' + flow.trigger.event + '</p>' +
+        '<ul class="list">' + ((flow.flow_filters || []).length ? flow.flow_filters.map((x) => '<li>' + x + '</li>').join('') : '<li>None</li>') + '</ul></div>' +
+        '<div class="sec"><h3>Sequence (' + (flow.steps || []).length + ' steps)</h3><ul class="list">' +
+        (flow.steps || []).map((s, i) => '<li><strong>#' + (i + 1) + ' ' + s.channel.toUpperCase() + ' (+' + s.delay_hours + 'h):</strong> ' + s.angle + '</li>').join('') + '</ul></div>' +
+        '<div class="sec"><h3>Linter Findings (' + flowFixes.length + ')</h3>' +
+        (flowFixes.length ? flowFixes.map((x) => '<div class="finding ' + x.severity + '"><strong>[' + x.rule_id + ']</strong> ' + x.message + '<br/><em>' + x.fix + '</em></div>').join('') : '<p style="font-size:12px;color:var(--muted);">Passing all active checks.</p>') + '</div>';
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('catalogSearch').value.trim().toLowerCase();
+      const filterVal = document.getElementById('catalogFilter').value;
+      const grid = document.getElementById('catalogGrid');
+      let items = [];
+
+      if (activeTab === 'flows') {
+        items = G.blueprints.flows.filter((f) => {
+          if (filterVal !== 'all' && f.category !== filterVal) return false;
+          if (!q) return true;
+          return (f.id + ' ' + f.name + ' ' + f.trigger.event + ' ' + f.channels.join(' ') + ' ' + (f.summary || '')).toLowerCase().includes(q);
+        });
+        grid.innerHTML = items.map((f) =>
+          '<div class="cat-card"><span class="tag">' + f.id + '</span><span class="tag">' + f.category + '</span><span class="tag">' + f.priority + '</span><h4>' + f.name + '</h4><p>' + (f.summary || '') + '</p><p><strong>Trigger:</strong> ' + f.trigger.event + '<br/><strong>Channels:</strong> ' + f.channels.join(', ') + '</p></div>'
+        ).join('');
+      } else if (activeTab === 'modules') {
+        items = G.modules.modules.filter((m) => !q || (m.id + ' ' + m.name + ' ' + m.description + ' ' + m.default_platform).toLowerCase().includes(q));
+        grid.innerHTML = items.map((m) =>
+          '<div class="cat-card"><span class="tag">' + m.id + '</span><span class="tag">' + m.default_platform + '</span><h4>' + m.name + '</h4><p>' + m.description + '</p><ul class="list">' + m.touchpoints.map((t) => '<li>' + t + '</li>').join('') + '</ul></div>'
+        ).join('');
+      } else if (activeTab === 'segments') {
+        items = G.segments.segments.filter((s) => {
+          if (filterVal !== 'all' && s.group !== filterVal) return false;
+          if (!q) return true;
+          return (s.id + ' ' + s.name + ' ' + s.group + ' ' + s.definition).toLowerCase().includes(q);
+        });
+        grid.innerHTML = items.map((s) =>
+          '<div class="cat-card"><span class="tag">' + s.id + '</span><span class="tag">' + s.group + '</span><span class="tag">MPP-Safe</span><h4>' + s.name + '</h4><p>' + s.definition + '</p></div>'
+        ).join('');
+      }
+      document.getElementById('catalogCount').textContent = items.length + ' shown';
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['tabBoard', 'tabFlows', 'tabModules', 'tabSegments'].forEach((id) => document.getElementById(id).classList.remove('active'));
+      const map = { board: 'tabBoard', flows: 'tabFlows', modules: 'tabModules', segments: 'tabSegments' };
+      document.getElementById(map[tab]).classList.add('active');
+
+      const isBoard = tab === 'board';
+      document.getElementById('viewBoard').classList.toggle('hidden', !isBoard);
+      document.getElementById('viewCatalog').classList.toggle('hidden', isBoard);
+
+      if (!isBoard) {
+        const filterSel = document.getElementById('catalogFilter');
+        if (tab === 'flows') {
+          filterSel.classList.remove('hidden');
+          filterSel.innerHTML = '<option value="all">All 9 Categories</option>' + G.blueprints.categories.map((c) => '<option value="' + c.id + '">' + c.id + ' — ' + c.name + '</option>').join('');
+        } else if (tab === 'segments') {
+          filterSel.classList.remove('hidden');
+          filterSel.innerHTML = '<option value="all">All 8 Segment Groups</option>' + G.segments.groups.map((g) => '<option value="' + g + '">' + g + '</option>').join('');
+        } else {
+          filterSel.classList.add('hidden');
+          filterSel.innerHTML = '<option value="all">All</option>';
+        }
+        renderCatalog();
+      }
+    }
+
+    document.getElementById('tabBoard').onclick = () => switchTab('board');
+    document.getElementById('tabFlows').onclick = () => switchTab('flows');
+    document.getElementById('tabModules').onclick = () => switchTab('modules');
+    document.getElementById('tabSegments').onclick = () => switchTab('segments');
+    document.getElementById('catalogSearch').oninput = renderCatalog;
+    document.getElementById('catalogFilter').onchange = renderCatalog;
+
+    document.getElementById('lensFull').onclick = (e) => { lens = 'full'; e.target.classList.add('active'); document.getElementById('lensExec').classList.remove('active'); renderBoard(); };
+    document.getElementById('lensExec').onclick = (e) => { lens = 'exec'; e.target.classList.add('active'); document.getElementById('lensFull').classList.remove('active'); renderBoard(); };
+
+    document.getElementById('expWhim').onclick = () => copyText(getPreset().exports.whimsicalMmd, 'Whimsical swimlane Mermaid copied! Paste directly onto any Whimsical board.');
+    document.getElementById('expMmd').onclick = () => copyText(getPreset().exports.standardMmd, 'Standard Mermaid copied for FigJam / Miro / GitHub!');
+    document.getElementById('expExcal').onclick = () => downloadText(getPreset().exports.excalidrawJson, getPreset().id + '.excalidraw', 'application/json');
+    document.getElementById('expDrawio').onclick = () => window.open(getPreset().exports.drawioUrl, '_blank', 'noopener');
+    document.getElementById('expPlaybook').onclick = () => downloadText(getPreset().exports.playbookMd, getPreset().id + '-playbook.md', 'text/markdown');
+
+    document.getElementById('themeBtn').onclick = (e) => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+      e.target.textContent = dark ? 'Dark Mode' : 'Light Mode';
+    };
+
+    populatePresetDropdown();
+    renderBoard();
+  </script>
+</body>
+</html>

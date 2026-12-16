@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "store": {
+    "name": "Example DTC Store",
+    "slug": "example-dtc-store",
+    "url": "https://example.com",
+    "vertical": "beauty-replenishable",
+    "best_sellers": [
+      {
+        "name": "Daily Barrier Serum",
+        "sku": "SERUM-30ML",
+        "revenue_share_pct": 34,
+        "requires_education": true,
+        "refill_interval_days": 45
+      },
+      {
+        "name": "Gentle Cream Cleanser",
+        "sku": "CLEANSE-150ML",
+        "revenue_share_pct": 21,
+        "requires_education": false,
+        "refill_interval_days": 60
+      }
+    ],
+    "acquisition_channels": [
+      {
+        "channel": "Meta Paid Social",
+        "landing_page": "/products/daily-barrier-serum",
+        "traffic_share_pct": 48
+      },
+      {
+        "channel": "Google Search",
+        "landing_page": "/collections/best-sellers",
+        "traffic_share_pct": 28
+      },
+      {
+        "channel": "Organic & Creator",
+        "landing_page": "/pages/routine-quiz",
+        "traffic_share_pct": 24
+      }
+    ],
+    "synopsis": "Replenishable skincare DTC brand converting cold paid-social traffic into a 45-day routine habit and 3-order VIP advocates.",
+    "special_requirements": [
+      "Keep first-order welcome offer at 10% dynamic single-use code (no sitewide static leaks).",
+      "Exclude customers with open support tickets or active returns from review and upsell sends."
+    ]
+  },
+  "economics": {
+    "currency": "USD",
+    "monthly_traffic": 120000,
+    "monthly_revenue": 420000,
+    "monthly_orders": 5250,
+    "total_orders_all_time": 42000,
+    "aov": 80,
+    "epv": 3.5,
+    "estimated_ltv": 215,
+    "list_size": 85000,
+    "flow_revenue_share_pct": 18,
+    "campaign_revenue_share_pct": 16,
+    "days_to_first_purchase": 9,
+    "reorder_interval_days": 45,
+    "discount_posture": "selective",
+    "scale_level": "L3",
+    "vip_threshold": {
+      "min_orders": 3,
+      "min_ltv": 300
+    }
+  },
+  "stack": {
+    "email": {
+      "platform": "Klaviyo",
+      "enabled": true,
+      "mcp_connected": true,
+      "notes": "Primary CRM & lifecycle orchestration"
+    },
+    "sms": {
+      "platform": "Klaviyo SMS",
+      "enabled": true,
+      "mcp_connected": true,
+      "notes": "US/CA transactional + selective high-intent triggers"
+    },
+    "whatsapp": {
+      "platform": "None",
+      "enabled": false,
+      "mcp_connected": false,
+      "notes": "Not active yet"
+    },
+    "popups_quizzes": {
+      "platform": "Klaviyo Forms + Octane AI",
+      "enabled": true,
+      "mcp_connected": true,
+      "notes": "Two-step popup + skincare routine quiz"
+    },
+    "chat_helpdesk": {
+      "platform": "Gorgias",
+      "enabled": true,
+      "mcp_connected": false,
+      "notes": "Synced ticket events into Klaviyo"
+    },
+    "direct_mail": {
+      "platform": "PostPilot",
+      "enabled": true,
+      "mcp_connected": false,
+      "notes": "Automated lapsed winback & high-AOV cart recovery postcards"
+    },
+    "loyalty_referrals": {
+      "platform": "Yotpo Loyalty",
+      "enabled": true,
+      "mcp_connected": false,
+      "notes": "Points balance & VIP tier sync"
+    },
+    "subscriptions": {
+      "platform": "Skio",
+      "enabled": true,
+      "mcp_connected": false,
+      "notes": "Subscribe & Save 15% on core refills"
+    },
+    "transactional_shipping": {
+      "platform": "Shopify + Malomo",
+      "enabled": true,
+      "mcp_connected": false,
+      "notes": "Branded tracking page & delivery events"
+    },
+    "reviews_ugc": {
+      "platform": "Okendo",
+      "enabled": true,
+      "mcp_connected": false,
+      "notes": "Delivery-triggered reviews + zero-party attributes"
+    },
+    "returns_exchanges": {
+      "platform": "Loop Returns",
+      "enabled": true,
+      "mcp_connected": false,
+      "notes": "Exchange-first portal events"
+    },
+    "mobile_push": {
+      "platform": "None",
+      "enabled": false,
+      "mcp_connected": false,
+      "notes": "No native mobile app yet"
+    }
+  },
+  "compliance": {
+    "regions": ["US", "CA"],
+    "opt_in_mode": "single",
+    "sms_quiet_hours": true,
+    "gdpr_strict": false
+  },
+  "exceptions": []
+}

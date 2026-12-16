@@ -1,0 +1,10 @@
+{
+  "name": "customer-journey-system",
+  "version": "1.0.0",
+  "description": "Open-source Customer Journey System for mapping your entire eCommerce retention stack across five stages (Prospect to VIP), auditing CRM/Klaviyo flows for collisions and LTV gaps, and exporting editable boards to Whimsical, FigJam, draw.io, Miro, Excalidraw, and HTML.",
+  "author": {
+    "name": "Will Evans",
+    "url": "https://github.com/heywillevans"
+  },
+  "skills": "./skills/"
+}

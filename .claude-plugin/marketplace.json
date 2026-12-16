@@ -1,0 +1,23 @@
+{
+  "name": "heywillevans-customer-journey-system",
+  "owner": {
+    "name": "Will Evans",
+    "url": "https://github.com/heywillevans"
+  },
+  "metadata": {
+    "description": "Open-source Customer Journey System skill for mapping your entire retention stack onto one live board and auditing CRM flows for collisions and LTV gaps.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "customer-journey-system",
+      "source": "./",
+      "description": "65 modular lifecycle flow blueprints, 10 plug-in retention modules, 72 canonical segments, 8 vertical presets, a 34-rule collision & revenue-leak linter, read-only Klaviyo audit ingestion, and multi-whiteboard compilers.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Will Evans",
+        "url": "https://github.com/heywillevans"
+      }
+    }
+  ]
+}

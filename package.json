@@ -1,0 +1,47 @@
+{
+  "name": "@heywillevans/customer-journey-system",
+  "version": "1.0.0",
+  "description": "An open-source Customer Journey System & cross-agent skill that maps your entire retention stack across five stages (Prospect to VIP), audits live Klaviyo/CRM flows for collisions and revenue leaks, and compiles to Whimsical, FigJam, draw.io, Miro, Excalidraw, Obsidian, and interactive HTML.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Will Evans <https://github.com/heywillevans>",
+  "homepage": "https://heywillevans.github.io/customer-journey-system/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/heywillevans/customer-journey-system.git"
+  },
+  "keywords": [
+    "customer-journey-system",
+    "customer-journey-map",
+    "retention",
+    "crm",
+    "klaviyo",
+    "dtc",
+    "ecommerce",
+    "whimsical",
+    "figjam",
+    "drawio",
+    "excalidraw",
+    "miro",
+    "mcp",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node skills/customer-journey-system/scripts/build-journey.mjs",
+    "lint": "node skills/customer-journey-system/scripts/lint-journey.mjs",
+    "layout": "node skills/customer-journey-system/scripts/layout-journey.mjs",
+    "compile": "node skills/customer-journey-system/scripts/compile-journey.mjs",
+    "pull:klaviyo": "node skills/customer-journey-system/scripts/pull-klaviyo.mjs",
+    "build:all": "node skills/customer-journey-system/scripts/build-gallery.mjs",
+    "lint:all": "node skills/customer-journey-system/scripts/lint-all.mjs",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test": "npm run build:all && npm run lint:all && npm run test:unit"
+  }
+}

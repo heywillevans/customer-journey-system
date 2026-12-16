@@ -1,0 +1,27 @@
+{
+  "name": "customer-journey-system",
+  "version": "1.0.0",
+  "description": "Open-source Customer Journey System & agent skill that maps your entire retention stack across five stages (Prospect to VIP), audits live CRM/Klaviyo flows for collisions and revenue leaks, and compiles editable boards for Whimsical, FigJam, draw.io, Miro, Excalidraw, Obsidian, and interactive HTML.",
+  "author": {
+    "name": "Will Evans",
+    "url": "https://github.com/heywillevans"
+  },
+  "repository": "https://github.com/heywillevans/customer-journey-system",
+  "homepage": "https://heywillevans.github.io/customer-journey-system/",
+  "license": "MIT",
+  "keywords": [
+    "customer-journey-system",
+    "customer-journey-map",
+    "retention",
+    "crm",
+    "klaviyo",
+    "dtc",
+    "ecommerce",
+    "whimsical",
+    "figjam",
+    "drawio",
+    "excalidraw",
+    "miro"
+  ],
+  "skills": "./skills/"
+}

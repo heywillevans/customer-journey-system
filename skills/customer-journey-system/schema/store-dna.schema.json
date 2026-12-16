@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heywillevans.github.io/customer-journey-system/schema/store-dna.schema.json",
+  "title": "Store DNA",
+  "description": "Structured store profile, 12-channel CRM & retention stack, funnel economics, compliance posture, and intentional audit exceptions.",
+  "type": "object",
+  "required": ["schema_version", "store", "economics", "stack", "compliance"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "store": {
+      "type": "object",
+      "required": ["name", "slug", "url", "vertical"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "url": { "type": "string", "minLength": 1 },
+        "vertical": {
+          "type": "string",
+          "enum": [
+            "consumables-subscription",
+            "beauty-replenishable",
+            "hardware-refill-razor-blade",
+            "apparel-multisku",
+            "high-aov-considered",
+            "single-hero-dtc",
+            "b2b-wholesale-hybrid",
+            "services-medspa-consultation"
+          ]
+        },
+        "best_sellers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "sku": { "type": "string" },
+              "revenue_share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "requires_education": { "type": "boolean" },
+              "refill_interval_days": { "type": "number", "minimum": 1 }
+            }
+          }
+        },
+        "acquisition_channels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["channel", "landing_page"],
+            "properties": {
+              "channel": { "type": "string" },
+              "landing_page": { "type": "string" },
+              "traffic_share_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        },
+        "synopsis": { "type": "string" },
+        "special_requirements": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "economics": {
+      "type": "object",
+      "required": ["aov", "reorder_interval_days", "vip_threshold"],
+      "properties": {
+        "currency": { "type": "string", "default": "USD" },
+        "monthly_traffic": { "type": "number", "minimum": 0 },
+        "monthly_revenue": { "type": "number", "minimum": 0 },
+        "monthly_orders": { "type": "number", "minimum": 0 },
+        "total_orders_all_time": { "type": "number", "minimum": 0 },
+        "aov": { "type": "number", "minimum": 0 },
+        "epv": { "type": "number", "minimum": 0 },
+        "estimated_ltv": { "type": "number", "minimum": 0 },
+        "list_size": { "type": "number", "minimum": 0 },
+        "flow_revenue_share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "campaign_revenue_share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "days_to_first_purchase": { "type": "number", "minimum": 0 },
+        "reorder_interval_days": { "type": "number", "minimum": 1 },
+        "discount_posture": {
+          "type": "string",
+          "enum": ["none", "selective", "promotional"],
+          "default": "selective"
+        },
+        "scale_level": {
+          "type": "string",
+          "enum": ["L1", "L2", "L3", "L4"],
+          "default": "L2"
+        },
+        "vip_threshold": {
+          "type": "object",
+          "required": ["min_orders", "min_ltv"],
+          "properties": {
+            "min_orders": { "type": "number", "minimum": 2 },
+            "min_ltv": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "description": "The 12 core CRM & retention stack channels mapped onto the five-stage board.",
+      "required": [
+        "email",
+        "sms",
+        "whatsapp",
+        "popups_quizzes",
+        "chat_helpdesk",
+        "direct_mail",
+        "loyalty_referrals",
+        "subscriptions",
+        "transactional_shipping",
+        "reviews_ugc",
+        "returns_exchanges",
+        "mobile_push"
+      ],
+      "properties": {
+        "email": { "$ref": "#/$defs/channelTool" },
+        "sms": { "$ref": "#/$defs/channelTool" },
+        "whatsapp": { "$ref": "#/$defs/channelTool" },
+        "popups_quizzes": { "$ref": "#/$defs/channelTool" },
+        "chat_helpdesk": { "$ref": "#/$defs/channelTool" },
+        "direct_mail": { "$ref": "#/$defs/channelTool" },
+        "loyalty_referrals": { "$ref": "#/$defs/channelTool" },
+        "subscriptions": { "$ref": "#/$defs/channelTool" },
+        "transactional_shipping": { "$ref": "#/$defs/channelTool" },
+        "reviews_ugc": { "$ref": "#/$defs/channelTool" },
+        "returns_exchanges": { "$ref": "#/$defs/channelTool" },
+        "mobile_push": { "$ref": "#/$defs/channelTool" }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "required": ["regions", "sms_quiet_hours"],
+      "properties": {
+        "regions": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["US", "CA", "UK", "EU", "AU", "GLOBAL"] },
+          "minItems": 1
+        },
+        "opt_in_mode": {
+          "type": "string",
+          "enum": ["single", "double"],
+          "default": "single"
+        },
+        "sms_quiet_hours": { "type": "boolean", "default": true },
+        "gdpr_strict": { "type": "boolean", "default": false }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "description": "Intentional Exception Registry: approved deviations suppressed from linter noise.",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "reason"],
+        "properties": {
+          "rule_id": { "type": "string" },
+          "flow_id": { "type": "string" },
+          "reason": { "type": "string" },
+          "approved_by": { "type": "string" },
+          "expires_at": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "channelTool": {
+      "type": "object",
+      "required": ["platform", "enabled"],
+      "properties": {
+        "platform": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "mcp_connected": { "type": "boolean", "default": false },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

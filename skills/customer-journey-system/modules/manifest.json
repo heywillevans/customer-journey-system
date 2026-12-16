@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "count": 10,
+  "modules": [
+    {
+      "id": "MOD-01",
+      "name": "Purchase Transactional Suite",
+      "stack_channel": "transactional_shipping",
+      "default_platform": "Shopify / Klaviyo",
+      "transactional": true,
+      "smart_sending": false,
+      "description": "Order confirmation, cancellation, refund confirmation, and gift receipt notifications that bypass marketing consent and Smart Sending.",
+      "touchpoints": [
+        "Order Confirmation",
+        "Order Cancelled",
+        "Refund Processed",
+        "Digital Gift Receipt"
+      ],
+      "verticals": ["all"]
+    },
+    {
+      "id": "MOD-02",
+      "name": "Branded Shipping, Delays & Delivery Alerts",
+      "stack_channel": "transactional_shipping",
+      "default_platform": "Malomo / Wonderment / AfterShip",
+      "transactional": true,
+      "smart_sending": false,
+      "description": "Carrier-event driven shipping milestones (Label Created, In Transit, Out for Delivery, Delivered, Carrier Stall/Delay, Delivery Exception) pointing to branded tracking pages.",
+      "touchpoints": [
+        "Order Shipped / Tracking Live",
+        "In Transit & Carrier Delay Alert",
+        "Out for Delivery (Email + SMS)",
+        "Delivered Confirmation",
+        "Delivery Error / Exception Recovery"
+      ],
+      "verticals": ["all"]
+    },
+    {
+      "id": "MOD-03",
+      "name": "Account Creation & Portal Onboarding",
+      "stack_channel": "transactional_shipping",
+      "default_platform": "Shopify",
+      "transactional": true,
+      "smart_sending": false,
+      "description": "Account invite, account welcome, passwordless login/reset, and saved-address portal orientation.",
+      "touchpoints": [
+        "Account Activation Invite",
+        "Account Welcome",
+        "Portal Benefits & Order History"
+      ],
+      "verticals": ["all"]
+    },
+    {
+      "id": "MOD-04",
+      "name": "Returns, Exchanges & Refund Recovery",
+      "stack_channel": "returns_exchanges",
+      "default_platform": "Loop Returns / Redo",
+      "transactional": false,
+      "smart_sending": false,
+      "description": "Automated return-label confirmation, instant-exchange nudge, store-credit bonus offer, and post-refund winback feedback loop.",
+      "touchpoints": [
+        "Return / Exchange Initiated",
+        "Exchange-Over-Refund Incentive",
+        "Label Reminder (Expiring RMA)",
+        "Post-Refund Feedback & Recovery"
+      ],
+      "verticals": ["apparel-multisku", "beauty-replenishable", "hardware-refill-razor-blade", "high-aov-considered", "single-hero-dtc"]
+    },
+    {
+      "id": "MOD-05",
+      "name": "Gift Card & Gifting Notifications",
+      "stack_channel": "transactional_shipping",
+      "default_platform": "Shopify / Govalo",
+      "transactional": true,
+      "smart_sending": false,
+      "description": "Digital gift card delivery to recipient, unredeemed balance reminder at 30/60 days, and gift-recipient welcome opt-in bridge.",
+      "touchpoints": [
+        "Gift Card Issued to Recipient",
+        "Unredeemed Balance Reminder (30d)",
+        "Gift Recipient Welcome Opt-In"
+      ],
+      "verticals": ["all"]
+    },
+    {
+      "id": "MOD-06",
+      "name": "Subscription Portal & Billing Guard",
+      "stack_channel": "subscriptions",
+      "default_platform": "Skio / Recharge / Loop / Stay AI",
+      "transactional": false,
+      "smart_sending": false,
+      "description": "Unified operational subscription module covering upcoming charge notifications, SMS quick-actions (skip/swap/delay), passive failed-payment dunning, and cancellation save flows.",
+      "touchpoints": [
+        "Upcoming Charge Reminder (3-5d prior)",
+        "SMS Skip / Swap / Add-On Quick Action",
+        "Failed Payment Dunning (Transactional)",
+        "Cancellation Survey & Pause Offer"
+      ],
+      "verticals": ["consumables-subscription", "beauty-replenishable", "hardware-refill-razor-blade", "single-hero-dtc"]
+    },
+    {
+      "id": "MOD-07",
+      "name": "Loyalty Points, Tiers & Referral Engine",
+      "stack_channel": "loyalty_referrals",
+      "default_platform": "Yotpo Loyalty / Smile.io / Rivo",
+      "transactional": false,
+      "smart_sending": true,
+      "description": "Points earned summaries, reward-ready redemption nudges, expiring points urgency, VIP tier upgrades, and two-sided referral share prompts.",
+      "touchpoints": [
+        "Points Balance & Reward Unlocked",
+        "Expiring Points Urgency (14d / 3d)",
+        "VIP Tier Upgrade Celebration",
+        "Give-$X / Get-$X Referral Invite"
+      ],
+      "verticals": ["all"]
+    },
+    {
+      "id": "MOD-08",
+      "name": "Automated Direct Mail Postcards",
+      "stack_channel": "direct_mail",
+      "default_platform": "PostPilot / Poplar",
+      "transactional": false,
+      "smart_sending": false,
+      "description": "Physical postcard triggers for high-AOV cart recovery, unsubscribed/unengaged winback, and VIP handwritten-style thank-you notes.",
+      "touchpoints": [
+        "High-Value Cart Abandon Postcard (SiteMatch)",
+        "Unsubscribed / Cold Customer Winback Card",
+        "VIP Milestone Thank-You Card"
+      ],
+      "verticals": ["consumables-subscription", "beauty-replenishable", "hardware-refill-razor-blade", "apparel-multisku", "high-aov-considered"]
+    },
+    {
+      "id": "MOD-09",
+      "name": "Creator, Affiliate & Micro-Influencer Tiers",
+      "stack_channel": "reviews_ugc",
+      "default_platform": "Gatsby / Social Snowball / Aspire",
+      "transactional": false,
+      "smart_sending": true,
+      "description": "Captures social handles in forms/post-purchase, routes nano (<1k) vs. micro (1k+) creators into automated gifting, mention-reward triggers, and affiliate commissions.",
+      "touchpoints": [
+        "Social Handle Capture (Popup / Post-Purchase)",
+        "Nano vs. Micro Creator Outreach",
+        "Social Mention Reward Automation"
+      ],
+      "verticals": ["beauty-replenishable", "apparel-multisku", "consumables-subscription", "single-hero-dtc"]
+    },
+    {
+      "id": "MOD-10",
+      "name": "Paid Media Audience Sync & Suppression",
+      "stack_channel": "email",
+      "default_platform": "Klaviyo -> Meta / Google / TikTok",
+      "transactional": false,
+      "smart_sending": false,
+      "description": "Automated 1st-party audience sync pushing VIP lookalikes, suppressing recent 14-day buyers from acquisition ads, and retargeting unsubscribed high-intent abandoners.",
+      "touchpoints": [
+        "Suppress Recent Buyers (14d) from Acquisition",
+        "VIP / Superstar Lookalike Seed Sync",
+        "Unsubscribed Winback & Cart Retargeting Audience"
+      ],
+      "verticals": ["all"]
+    }
+  ]
+}
